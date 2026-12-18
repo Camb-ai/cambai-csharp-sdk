@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace CambApi;
 
 public record EndToEndDubbingRequestPayload
@@ -25,4 +27,18 @@ public record EndToEndDubbingRequestPayload
     public IEnumerable<int>? ChosenDictionaries { get; set; }
 
     public bool? AiOptimization { get; set; }
+
+    /// <summary>
+    /// Dubbing mode. Omit for the standard pipeline.
+    /// </summary>
+    [JsonPropertyName("mode")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EndToEndDubbingRequestPayloadMode? Mode { get; set; }
+
+    /// <summary>
+    /// Optional direction for agentic dubbing. Ignored in standard mode.
+    /// </summary>
+    [JsonPropertyName("prompt")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Prompt { get; set; }
 }

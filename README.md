@@ -121,13 +121,38 @@ var response = await client.TextToAudio.CreateTextToAudioAsync(new CreateTextToA
 Dub videos into different languages.
 
 ```csharp
-var result = await client.Dub.CreateDubAsync(new EndToEndDubbingRequestPayload
+var result = await client.Dub.EndToEndDubbingAsync(new EndToEndDubbingRequestPayload
 {
     VideoUrl = "your_video_url",
-    SourceLanguage = CreateStreamTtsRequestPayloadLanguage.EnUs, // Use appropriate language enum
-    TargetLanguages = new List<CreateStreamTtsRequestPayloadLanguage> { CreateStreamTtsRequestPayloadLanguage.FrFr }
+    SourceLanguage = 1,
+    TargetLanguages = new List<int> { 54 }
 });
 ```
+
+For agentic dubbing, an AI agent translates, voices, reviews its takes and renders:
+
+```csharp
+var result = await client.Dub.EndToEndDubbingAsync(new EndToEndDubbingRequestPayload
+{
+    VideoUrl = "your_video_url",
+    SourceLanguage = 1,
+    TargetLanguages = new List<int> { 54 },
+    Mode = EndToEndDubbingRequestPayloadMode.Agentic,
+    Prompt = "Keep the tone formal."
+});
+```
+
+Omit `Mode` for the standard pipeline, or set it to `Standard`. Both `Mode` and
+`Prompt` are sent only when set. `Prompt` is ignored in standard mode and never
+replaces `TargetLanguage` or `TargetLanguages`, one of which agentic mode requires.
+Poll `GetEndToEndDubbingStatusAsync` with the returned `agent_` task ID until
+`SUCCESS` or `ERROR`, then fetch `GetDubbedRunInfoAsync` using the successful
+`RunId`. Agentic dubs can take minutes for a short clip. Status `Message` can be
+an object containing `side`, `detail` and `agent`.
+
+See the [dubbing API](docs/DubClient.md), [request model](docs/EndToEndDubbingRequestPayload.md)
+and [polling example](examples/Dubbing/Program.cs). Backend production rollout is
+pending; SDK release must wait for it.
 
 ## License
 

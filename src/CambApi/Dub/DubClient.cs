@@ -33,6 +33,7 @@ public partial class DubClient
                 Method = HttpMethod.Post,
                 Path = "dub",
                 Query = _query,
+                Body = CreateDubBody(request),
                 Options = options
             }
         );
@@ -68,6 +69,33 @@ public partial class DubClient
             response.StatusCode,
             JsonUtils.Deserialize<object>(responseBody)
         );
+    }
+
+    private static Dictionary<string, object?> CreateDubBody(EndToEndDubbingRequestPayload request)
+    {
+        var body = new Dictionary<string, object?>
+        {
+            ["project_name"] = request.ProjectName,
+            ["project_description"] = request.ProjectDescription,
+            ["folder_id"] = request.FolderId,
+            ["video_url"] = request.VideoUrl,
+            ["source_language"] = request.SourceLanguage,
+            ["target_language"] = request.TargetLanguage,
+            ["target_languages"] = request.TargetLanguages,
+            ["selected_audio_tracks"] = request.SelectedAudioTracks,
+            ["add_output_as_an_audio_track"] = request.AddOutputAsAnAudioTrack,
+            ["chosen_dictionaries"] = request.ChosenDictionaries,
+            ["ai_optimization"] = request.AiOptimization
+        };
+        if (request.Mode != null)
+        {
+            body["mode"] = request.Mode.Value;
+        }
+        if (request.Prompt != null)
+        {
+            body["prompt"] = request.Prompt;
+        }
+        return body;
     }
 
     public async Task<OrchestratorPipelineResult> GetEndToEndDubbingStatusAsync(
