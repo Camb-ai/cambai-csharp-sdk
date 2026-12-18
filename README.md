@@ -151,8 +151,7 @@ Poll `GetEndToEndDubbingStatusAsync` with the returned `agent_` task ID until
 an object containing `side`, `detail` and `agent`.
 
 See the [dubbing API](docs/DubClient.md), [request model](docs/EndToEndDubbingRequestPayload.md)
-and [polling example](examples/Dubbing/Program.cs). Backend production rollout is
-pending; SDK release must wait for it.
+and [polling example](examples/Dubbing/Program.cs).
 
 ## License
 

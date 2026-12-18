@@ -38,5 +38,3 @@ returned `RunId`. `GET /apis/dub-result/{run_id}` is unchanged.
 
 The [dubbing example](../examples/Dubbing/Program.cs) creates an agentic dub,
 polls with a deadline and fetches its result.
-
-Backend production rollout is pending. SDK release must wait for that rollout.
